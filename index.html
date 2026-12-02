@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="СКАРБОНКА — туристическая коробка о Беларуси с сувенирами, QR-доступом к приложению, маршрутами и предложениями партнёров.">
+  <meta name="theme-color" content="#123c32">
+  <title>СКАРБОНКА — открой Беларусь</title>
+  <style>
+    :root{
+      --green:#123c32; --green2:#1d5748; --mint:#dce9df; --cream:#f7f3e9;
+      --paper:#fffdf7; --gold:#c5a45b; --ink:#1d2924; --muted:#66736b;
+      --line:rgba(18,60,50,.14); --shadow:0 18px 50px rgba(18,60,50,.12);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    .wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+    .topbar{background:var(--green);color:#e9eee7;font-size:13px;padding:9px 0;text-align:center;letter-spacing:.04em}
+    header{position:sticky;top:0;z-index:20;background:rgba(247,243,233,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.13em;color:var(--green)}
+    .brand-mark{width:39px;height:39px;border:1px solid var(--gold);border-radius:13px;display:grid;place-items:center;background:var(--green);color:#f4e8c7;font-size:20px}
+    .navlinks{display:flex;gap:26px;font-size:14px;color:#42534a}
+    .navlinks a:hover{color:var(--gold)}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .menu-btn{display:none;border:1px solid var(--line);background:transparent;border-radius:12px;padding:9px 12px;color:var(--green)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:14px 22px;background:var(--gold);color:#1d2c24;font-weight:800;cursor:pointer;transition:.2s;box-shadow:0 8px 20px rgba(197,164,91,.18)}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+    .btn.dark{background:var(--green);color:#fff}
+    .btn.outline{background:transparent;border:1px solid rgba(255,255,255,.55);color:white;box-shadow:none}
+    .btn.small{padding:10px 16px;font-size:13px}
+    .hero{position:relative;overflow:hidden;background:var(--green);color:#fff;padding:82px 0 76px}
+    .hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(218,190,126,.25);border-radius:50%;width:520px;height:520px;right:-130px;top:-210px}
+    .hero:after{width:370px;height:370px;right:-55px;top:-135px}
+    .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:55px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:#e5cc91;text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:800}
+    .eyebrow:before{content:"";width:28px;height:1px;background:var(--gold)}
+    h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(46px,6.6vw,78px);line-height:.98;letter-spacing:-.04em;margin:22px 0}
+    h1 em{font-style:normal;color:#e5cc91}
+    .hero p{max-width:560px;color:#d9e3dc;font-size:17px;margin:0 0 28px}
+    .hero-note{display:flex;gap:20px;flex-wrap:wrap;margin-top:27px;color:#d3ded5;font-size:13px}
+    .hero-note span{display:flex;align-items:center;gap:8px}
+    .hero-art{min-height:420px;display:grid;place-items:center;position:relative}
+    .halo{position:absolute;width:370px;height:370px;border:1px solid rgba(220,194,132,.35);border-radius:50%}
+    .halo:before,.halo:after{content:"";position:absolute;inset:23px;border:1px dashed rgba(220,194,132,.35);border-radius:50%}
+    .halo:after{inset:52px}
+    .gift{position:relative;width:min(330px,85%);aspect-ratio:1.12;transform:rotate(-5deg);filter:drop-shadow(0 28px 28px rgba(0,0,0,.28))}
+    .gift-lid{position:absolute;left:0;right:0;top:0;height:26%;background:linear-gradient(135deg,#d8c28c,#a9884d);border:2px solid #e8d7a8;border-radius:12px 12px 5px 5px;z-index:2}
+    .gift-body{position:absolute;left:3%;right:3%;top:23%;bottom:0;background:linear-gradient(145deg,#f5edda,#d8c99e);border:2px solid #e8d7a8;border-radius:5px 5px 13px 13px;display:grid;place-items:center}
+    .gift-ribbon{position:absolute;top:0;bottom:0;left:46%;width:9%;background:#1b5848;z-index:3;opacity:.95}
+    .gift-band{position:absolute;left:0;right:0;top:44%;height:13%;background:#1b5848;z-index:3}
+    .gift-seal{position:absolute;z-index:4;left:50%;top:49%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:#f1e4c4;border:2px solid #b39456;display:grid;place-items:center;color:var(--green);font-family:Georgia,serif;font-size:31px}
+    .gift-label{position:absolute;z-index:4;bottom:16%;left:0;right:0;text-align:center;color:#28483c;font-family:Georgia,serif;font-size:22px;letter-spacing:.16em}
+    .floating{position:absolute;background:#fffdf5;color:var(--green);border-radius:16px;padding:12px 15px;box-shadow:var(--shadow);font-size:12px;font-weight:800}
+    .floating.one{top:12%;left:0}.floating.two{right:0;bottom:13%}
+    .floating small{display:block;color:var(--muted);font-weight:500;margin-top:2px}
+    section{padding:84px 0}
+    .section-head{max-width:690px;margin-bottom:38px}
+    .kicker{color:#94753b;text-transform:uppercase;letter-spacing:.15em;font-size:11px;font-weight:900}
+    h2{font-family:Georgia,serif;color:var(--green);font-weight:500;font-size:clamp(34px,4.2vw,52px);line-height:1.08;letter-spacing:-.025em;margin:12px 0}
+    .section-head p{color:var(--muted);font-size:16px;margin:12px 0 0}
+    .value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .value-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:25px;min-height:210px}
+    .icon{width:46px;height:46px;border-radius:15px;background:var(--mint);display:grid;place-items:center;font-size:22px;margin-bottom:20px}
+    .value-card h3,.content-card h3,.type-card h3{margin:0 0 8px;color:var(--green);font-size:18px}
+    .value-card p,.content-card p,.type-card p{margin:0;color:var(--muted);font-size:14px}
+    .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}
+    .box-visual{min-height:440px;border-radius:30px;background:linear-gradient(145deg,#e6eadc,#d7e2d5);position:relative;overflow:hidden;display:grid;place-items:center}
+    .box-visual:before{content:"";position:absolute;width:360px;height:360px;border:1px solid rgba(18,60,50,.18);border-radius:50%}
+    .mini-box{position:relative;width:245px;height:220px;background:#d8c79b;border:1px solid #b99c62;box-shadow:0 25px 35px rgba(18,60,50,.2);transform:rotate(7deg);border-radius:7px}
+    .mini-box:before{content:"";position:absolute;top:-36px;left:-9px;right:-9px;height:48px;background:#b89a5c;border:1px solid #d5bd85;border-radius:8px}
+    .mini-box:after{content:"СКАРБОНКА";position:absolute;left:0;right:0;top:83px;text-align:center;color:#244638;font-family:Georgia,serif;font-size:24px;letter-spacing:.12em}
+    .mini-ribbon{position:absolute;left:46%;top:-35px;bottom:0;width:24px;background:#1e5b49;z-index:2}
+    .mini-ribbon:after{content:"";position:absolute;left:-100px;right:-100px;top:116px;height:25px;background:#1e5b49}
+    .box-caption{position:absolute;bottom:24px;left:25px;color:var(--green);font-size:13px;font-weight:700}
+    .check-list{display:grid;gap:14px;margin:25px 0}
+    .check{display:flex;gap:12px;align-items:flex-start}
+    .check b{display:block;color:var(--green);font-size:15px}
+    .check span{display:block;color:var(--muted);font-size:13px}
+    .tick{flex:none;width:24px;height:24px;border-radius:50%;background:#e2ebdf;color:var(--green);display:grid;place-items:center;font-weight:900}
+    .catalog{background:#edf0e7}
+    .product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .product{background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+    .product-art{height:190px;background:linear-gradient(135deg,#d9e5d8,#f0e7d2);display:grid;place-items:center;position:relative}
+    .product-art .symbol{font-size:65px;filter:drop-shadow(0 12px 10px rgba(18,60,50,.14))}
+    .product-art:after{content:"";position:absolute;width:135px;height:135px;border:1px solid rgba(18,60,50,.18);border-radius:50%}
+    .product-body{padding:22px;display:flex;flex-direction:column;flex:1}
+    .tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9a7a3d;font-weight:900}
+    .product-body h3{font-family:Georgia,serif;color:var(--green);font-size:24px;font-weight:500;margin:8px 0}
+    .product-body p{color:var(--muted);font-size:14px;margin:0 0 17px}
+    .product-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .price{font-size:21px;color:var(--green);font-weight:900}
+    .price small{font-size:11px;color:var(--muted);font-weight:500}
+    .price-note{font-size:12px;color:var(--muted);margin-top:22px}
+    .app-section{background:var(--green);color:white;overflow:hidden}
+    .app-section h2{color:#fff}.app-section .section-head p{color:#d0ded4}
+    .app-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+    .phone-wrap{min-height:440px;display:grid;place-items:center;position:relative}
+    .phone{width:235px;height:420px;border:8px solid #192b25;border-radius:34px;background:#fbfaf3;box-shadow:0 28px 50px rgba(0,0,0,.3);padding:18px 14px;color:var(--green);position:relative;z-index:1}
+    .phone-notch{height:13px;width:75px;border-radius:0 0 12px 12px;background:#192b25;position:absolute;top:0;left:50%;transform:translateX(-50%)}
+    .phone-top{font-family:Georgia,serif;font-size:18px;margin:17px 0 10px}
+    .map-demo{height:145px;border-radius:17px;background:#dce8d9;position:relative;overflow:hidden;margin-bottom:12px}
+    .map-demo:before,.map-demo:after{content:"";position:absolute;width:180%;height:30px;border:3px solid #fff;background:transparent;transform:rotate(-28deg);top:45px;left:-35px;border-radius:50%}
+    .map-demo:after{transform:rotate(38deg);top:90px;left:-25px}
+    .pin{position:absolute;z-index:2;left:54%;top:42%;font-size:23px}
+    .phone-tile{background:#edf1e9;border-radius:11px;padding:9px;margin:7px 0;font-size:10px;font-weight:700}
+    .phone-tile span{display:block;color:#718077;font-weight:500}
+    .app-features{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+    .app-feature{border-top:1px solid rgba(255,255,255,.2);padding-top:14px}
+    .app-feature b{display:block;color:#f0d99f;font-size:14px}
+    .app-feature span{font-size:12px;color:#d0ded4}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:step}
+    .step{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;counter-increment:step}
+    .step:before{content:"0" counter(step);display:block;font-family:Georgia,serif;font-size:30px;color:var(--gold);margin-bottom:20px}
+    .step h3{font-size:16px;color:var(--green);margin:0 0 8px}
+    .step p{font-size:13px;color:var(--muted);margin:0}
+    .partners{background:#e9eee5}
+    .partner-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .partner{background:rgba(255,253,247,.8);border:1px solid var(--line);border-radius:17px;padding:20px;text-align:center}
+    .partner .icon{margin:0 auto 12px}
+    .partner b{display:block;color:var(--green);font-size:14px}
+    .partner span{color:var(--muted);font-size:12px}
+    .price-panel{background:var(--green);border-radius:30px;padding:42px;color:white;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;position:relative;overflow:hidden}
+    .price-panel:after{content:"";position:absolute;width:300px;height:300px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:150px;top:-180px}
+    .price-panel h2{color:white;margin:8px 0}
+    .price-panel p{color:#d0ded4;max-width:650px;margin:0}
+    .big-price{font-family:Georgia,serif;font-size:54px;color:#e8d39e;white-space:nowrap}
+    .big-price small{font:500 13px system-ui;color:#d0ded4;display:block;text-align:right}
+    .faq{display:grid;grid-template-columns:.7fr 1.3fr;gap:55px}
+    details{border-bottom:1px solid var(--line);padding:17px 0}
+    summary{cursor:pointer;color:var(--green);font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:15px}
+    summary:after{content:"+";color:#9a7a3d;font-size:21px;line-height:1}
+    details[open] summary:after{content:"−"}
+    details p{color:var(--muted);font-size:14px;margin:12px 0 0}
+    .order{background:#e9eee5}
+    .order-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
+    .order-info{background:var(--green);color:white;border-radius:24px;padding:28px}
+    .order-info h3{font-family:Georgia,serif;font-size:28px;font-weight:500;margin:0 0 12px}
+    .order-info p{color:#d0ded4;font-size:14px}
+    .order-info ul{padding-left:19px;color:#e9eee7;font-size:13px;display:grid;gap:8px}
+    form{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;gap:15px}
+    label{display:grid;gap:7px;color:var(--green);font-size:13px;font-weight:800}
+    input,select,textarea{width:100%;border:1px solid #d8dfd6;border-radius:12px;padding:13px 14px;background:#fffefa;color:var(--ink);outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,164,91,.15)}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .form-note{font-size:11px;color:var(--muted);margin:0}
+    footer{background:#0d2f28;color:#d0ded4;padding:42px 0 25px}
+    .footer-grid{display:flex;justify-content:space-between;gap:30px;align-items:flex-start}
+    footer .brand{color:#fff}
+    footer p{font-size:12px;color:#aebfb4;max-width:400px}
+    .footer-links{display:flex;gap:20px;flex-wrap:wrap;font-size:12px}
+    .copyright{border-top:1px solid rgba(255,255,255,.13);margin-top:30px;padding-top:18px;color:#91a69a;font-size:11px}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#143e33;color:white;padding:13px 18px;border-radius:14px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:50;font-size:13px;max-width:calc(100% - 30px)}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:850px){
+      .navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:var(--cream);padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}
+      .navlinks.open{display:flex}.menu-btn{display:block}.nav-actions .btn{display:none}
+      .hero-grid,.split,.app-grid,.faq,.order-grid{grid-template-columns:1fr}
+      .hero{padding:58px 0}.hero-art{min-height:350px}.hero-grid{gap:20px}
+      .value-grid,.product-grid{grid-template-columns:1fr 1fr}
+      .steps{grid-template-columns:1fr 1fr}.partner-grid{grid-template-columns:1fr 1fr}
+      .price-panel{grid-template-columns:1fr}.big-price small{text-align:left}
+      .app-grid{gap:15px}.phone-wrap{min-height:420px}
+    }
+    @media(max-width:560px){
+      .wrap{width:min(100% - 28px,1160px)}.nav{height:66px}.navlinks{top:66px}
+      .brand{font-size:13px}.brand-mark{width:34px;height:34px}
+      section{padding:62px 0}.hero{padding:52px 0 40px}h1{font-size:48px}
+      .hero-art{min-height:300px}.halo{width:280px;height:280px}.floating.one{left:-3px}.floating.two{right:-3px}
+      .value-grid,.product-grid,.steps,.partner-grid,.app-features,.form-row{grid-template-columns:1fr}
+      .value-card{min-height:auto}.box-visual{min-height:340px}
+      .price-panel{padding:28px}.big-price{font-size:45px}
+      .footer-grid{flex-direction:column}
+      form,.order-info{padding:21px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">БЕЛАРУСЬ БЛИЖЕ, ЧЕМ КАЖЕТСЯ · ТВОЁ ПУТЕШЕСТВИЕ НАЧИНАЕТСЯ ЗДЕСЬ</div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="СКАРБОНКА — главная"><span class="brand-mark">С</span><span>СКАРБОНКА</span></a>
+      <nav class="navlinks" id="navlinks">
+        <a href="#about">О проекте</a><a href="#inside">Наполнение</a><a href="#app">Приложение</a><a href="#partners">Партнёры</a><a href="#faq">Вопросы</a>
+      </nav>
+      <div class="nav-actions"><a class="btn small" href="#order">Заказать коробку</a><button class="menu-btn" id="menuBtn" aria-label="Открыть меню">☰</button></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Туристический набор нового формата</div>
+          <h1>Открой<br><em>Беларусь</em><br>по-новому.</h1>
+          <p>«СКАРБОНКА» — это больше, чем сувенирная коробка. Это частичка Беларуси с собой и личный цифровой проводник по стране.</p>
+          <a class="btn" href="#order">Хочу свою Скарбонку <span>↗</span></a>
+          <div class="hero-note"><span>✦ Сувениры и вкусы Беларуси</span><span>✦ Постоянный доступ к приложению</span></div>
+        </div>
+        <div class="hero-art" aria-label="Иллюстрация подарочной коробки">
+          <div class="halo"></div>
+          <div class="floating one">QR-доступ<small>Открой цифровую Беларусь</small></div>
+          <div class="gift"><div class="gift-lid"></div><div class="gift-body"></div><div class="gift-ribbon"></div><div class="gift-band"></div><div class="gift-seal">С</div><div class="gift-label">БЕЛАРУСЬ</div></div>
+          <div class="floating two">120 BYN<small>Подарок и путешествие в одном</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Идея проекта</div>
+          <h2>Память о поездке.<br>Возможность открыть больше.</h2>
+          <p>Мы объединили физические впечатления и цифровые путешествия: коробка знакомит с Беларусью через сувениры, а приложение помогает исследовать её дальше.</p>
+        </div>
+        <div class="value-grid">
+          <article class="value-card"><div class="icon">🎁</div><h3>Настоящая Скарбонка</h3><p>Подборка памятных вещей, белорусских сладостей и тематических материалов в красивой подарочной упаковке.</p></article>
+          <article class="value-card"><div class="icon">📍</div><h3>Беларусь в телефоне</h3><p>После активации QR-кода открывается доступ к туристическому приложению с картами, маршрутами и интересными местами.</p></article>
+          <article class="value-card"><div class="icon">🤝</div><h3>Больше возможностей</h3><p>Партнёрские предложения и скидки помогают открыть местные кафе, музеи, гостиницы и туристические сервисы.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="inside">
+      <div class="wrap split">
+        <div class="box-visual"><div class="mini-box"><div class="mini-ribbon"></div></div><div class="box-caption">В каждой коробке — частичка Беларуси</div></div>
+        <div>
+          <div class="kicker">Что внутри</div>
+          <h2>Маленькая коробка. Большая история.</h2>
+          <p style="color:var(--muted)">Наполнение подобрано так, чтобы у туриста осталось не только воспоминание о поездке, но и желание узнать страну лучше.</p>
+          <div class="check-list">
+            <div class="check"><div class="tick">✓</div><div><b>Белорусские сладости</b><span>Вкусный сувенир и знакомство с местной продукцией.</span></div></div>
+            <div class="check"><div class="tick">✓</div><div><b>Магниты и памятные сувениры</b><span>То, что хочется оставить себе или подарить близким.</span></div></div>
+            <div class="check"><div class="tick">✓</div><div><b>Канцелярия и тематические материалы</b><span>Блокнот, печатные материалы и небольшие детали о Беларуси.</span></div></div>
+            <div class="check"><div class="tick">✓</div><div><b>Индивидуальный QR-код</b><span>Ключ к постоянному доступу к мобильному приложению.</span></div></div>
+          </div>
+          <a class="btn dark" href="#order">Выбрать коробку ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog" id="catalog">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Коллекция впечатлений</div>
+          <h2>Выбери свою Скарбонку</h2>
+          <p>На старте — базовая коробка о Беларуси. В дальнейшем коллекция может пополняться тематическими выпусками к праздникам, фестивалям и событиям.</p>
+        </div>
+        <div class="product-grid">
+          <article class="product">
+            <div class="product-art"><div class="symbol">🌿</div></div>
+            <div class="product-body"><div class="tag">Основная коллекция</div><h3>Скарбонка «Беларусь»</h3><p>Знакомство со страной через сувениры, сладости, памятные материалы и цифровой путеводитель.</p><div class="product-foot"><div class="price">120 BYN <small>за набор</small></div><a class="btn small" href="#order" data-product="Скарбонка «Беларусь»">Заказать</a></div></div>
+          </article>
+          <article class="product">
+            <div class="product-art"><div class="symbol">🍒</div></div>
+            <div class="product-body"><div class="tag">Тематический выпуск · идея</div><h3>Скарбонка «Вкус Беларуси»</h3><p>Гастрономическое настроение: локальные вкусы, истории продуктов и места, где стоит попробовать местную кухню.</p><div class="product-foot"><div class="price">Скоро <small>планируется</small></div><a class="btn small dark" href="#order" data-product="Скарбонка «Вкус Беларуси»">Узнать первым</a></div></div>
+          </article>
+          <article class="product">
+            <div class="product-art"><div class="symbol">🏰</div></div>
+            <div class="product-body"><div class="tag">Тематический выпуск · идея</div><h3>Скарбонка «История»</h3><p>Вдохновение замками, легендами, музеями и историческими маршрутами Беларуси.</p><div class="product-foot"><div class="price">Скоро <small>планируется</small></div><a class="btn small dark" href="#order" data-product="Скарбонка «История»">Узнать первым</a></div></div>
+          </article>
+        </div>
+        <p class="price-note">Тематические выпуски представлены как идеи будущего ассортимента, а не как уже доступные к покупке товары.</p>
+      </div>
+    </section>
+
+    <section class="app-section" id="app">
+      <div class="wrap app-grid">
+        <div>
+          <div class="kicker" style="color:#e5cc91">Физическое + цифровое</div>
+          <h2>Одна коробка.<br>Беларусь — всегда под рукой.</h2>
+          <p style="color:#d0ded4">Отсканируйте персональный QR-код внутри коробки и активируйте доступ к приложению. После активации базовые туристические возможности остаются с вами на постоянной основе — без ежемесячной подписки.</p>
+          <div class="app-features">
+            <div class="app-feature"><b>Интерактивная карта</b><span>Интересные места и объекты рядом.</span></div>
+            <div class="app-feature"><b>Маршруты</b><span>Идеи для самостоятельных прогулок.</span></div>
+            <div class="app-feature"><b>Партнёрские скидки</b><span>Специальные предложения для владельцев коробки.</span></div>
+            <div class="app-feature"><b>Путеводитель</b><span>Информация о культуре и достопримечательностях.</span></div>
+          </div>
+        </div>
+        <div class="phone-wrap">
+          <div class="phone">
+            <div class="phone-notch"></div><div class="phone-top">Открой Беларусь</div>
+            <div class="map-demo"><span class="pin">📍</span></div>
+            <div class="phone-tile">Маршрут дня <span>Исторический центр Минска · 2,5 часа</span></div>
+            <div class="phone-tile">Рядом с вами <span>Музеи · кафе · интересные места</span></div>
+            <div class="phone-tile">Ваши предложения <span>Скидки и бонусы партнёров</span></div>
+            <div style="font-size:9px;color:#7a8b7f;text-align:center;margin-top:14px">ДЕМО-МАКЕТ ИНТЕРФЕЙСА</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">Как это работает</div><h2>Четыре шага к новым впечатлениям</h2><p>Понятный путь от покупки коробки до знакомства с туристическими возможностями Беларуси.</p></div>
+        <div class="steps">
+          <article class="step"><h3>Выберите коробку</h3><p>Закажите «СКАРБОНКУ» на сайте или приобретите её у партнёров.</p></article>
+          <article class="step"><h3>Откройте и найдите QR</h3><p>Внутри коробки находится индивидуальный код для активации.</p></article>
+          <article class="step"><h3>Активируйте приложение</h3><p>Отсканируйте код и получите постоянный базовый доступ.</p></article>
+          <article class="step"><h3>Исследуйте Беларусь</h3><p>Открывайте маршруты, находите места и пользуйтесь предложениями партнёров.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="partners" id="partners">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">Партнёрская сеть</div><h2>Местные места — особенные впечатления</h2><p>Мы развиваем сеть организаций, которые делают путешествие интереснее. Партнёры предоставляют специальные условия владельцам коробки, а «СКАРБОНКА» бесплатно рассказывает о них в приложении.</p></div>
+        <div class="partner-grid">
+          <div class="partner"><div class="icon">☕</div><b>Кафе и рестораны</b><span>Скидки и специальные предложения</span></div>
+          <div class="partner"><div class="icon">🏛️</div><b>Музеи</b><span>Культура и история Беларуси</span></div>
+          <div class="partner"><div class="icon">🛎️</div><b>Гостиницы</b><span>Предложения для путешественников</span></div>
+          <div class="partner"><div class="icon">🧭</div><b>Экскурсии</b><span>Маршруты и новые открытия</span></div>
+        </div>
+        <p class="price-note">Состав партнёрской сети и конкретные скидки публикуются по мере заключения соглашений. Указанные категории не означают, что все организации уже подтвердили участие.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="price-panel">
+          <div><div class="kicker" style="color:#e5cc91">Твоя история начинается здесь</div><h2>Забери частичку Беларуси с собой</h2><p>Физические сувениры, индивидуальный QR-код, постоянный доступ к базовым функциям приложения и партнёрские предложения — в одном наборе.</p></div>
+          <div><div class="big-price">120 BYN<small>плановая цена базовой коробки</small></div><a class="btn" href="#order">Оформить заявку ↗</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap faq">
+        <div class="section-head"><div class="kicker">Полезно знать</div><h2>Частые вопросы</h2><p>Коротко о том, что важно перед покупкой.</p></div>
+        <div>
+          <details><summary>Что входит в стоимость 120 BYN?</summary><p>Базовая туристическая коробка с сувенирами и тематическими материалами, индивидуальный QR-код и постоянный доступ к базовым функциям мобильного приложения после активации.</p></details>
+          <details><summary>Нужно ли платить за приложение каждый месяц?</summary><p>Нет. После покупки коробки и активации QR-кода базовый доступ к приложению предоставляется на постоянной основе без ежемесячной абонентской платы.</p></details>
+          <details><summary>Какие скидки будут доступны?</summary><p>Планируются специальные предложения от кафе, музеев, гостиниц, туристических и других организаций-партнёров. Актуальные условия будут отображаться в приложении. Конкретные предложения появятся по мере заключения соглашений.</p></details>
+          <details><summary>Можно ли купить коробку в подарок?</summary><p>Да. При оформлении заявки укажите, что коробка приобретается в подарок. Возможность добавить поздравительную открытку можно согласовать при подтверждении заказа.</p></details>
+          <details><summary>Как получить коробку?</summary><p>Оставьте заявку на сайте. После запуска продаж мы подтвердим наличие, способ оплаты и доступные варианты получения или доставки.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="order" id="order">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">Заказ и обратная связь</div><h2>Пусть Беларусь останется с вами</h2><p>Оставьте заявку — мы свяжемся с вами и уточним детали заказа.</p></div>
+        <div class="order-grid">
+          <div class="order-info">
+            <h3>Ваша Скарбонка ждёт</h3>
+            <p>Заполните форму, чтобы оставить предварительную заявку на покупку или узнать о будущих тематических выпусках.</p>
+            <ul><li>Плановая стоимость базовой коробки — 120 BYN</li><li>Постоянный базовый доступ к приложению после активации</li><li>Партнёрские предложения и туристические маршруты</li></ul>
+            <p style="font-size:11px;color:#b6c8bc">На этапе разработки сайта заявка является демонстрационной. Перед запуском продаж необходимо подключить рабочую форму, контактный адрес и способы оплаты.</p>
+          </div>
+          <form id="orderForm">
+            <div class="form-row">
+              <label>Ваше имя<input name="name" required placeholder="Как к вам обращаться"></label>
+              <label>Телефон или e-mail<input name="contact" required placeholder="+375... или email"></label>
+            </div>
+            <label>Что вас интересует?
+              <select name="product" id="productSelect">
+                <option>Скарбонка «Беларусь» — 120 BYN</option>
+                <option>Скарбонка «Вкус Беларуси» — будущий выпуск</option>
+                <option>Скарбонка «История» — будущий выпуск</option>
+                <option>Хочу предложить сотрудничество</option>
+              </select>
+            </label>
+            <label>Количество коробок<input name="quantity" type="number" min="1" value="1" required></label>
+            <label>Комментарий<textarea name="comment" rows="3" placeholder="Например, хочу приобрести в подарок"></textarea></label>
+            <button class="btn dark" type="submit">Отправить заявку ↗</button>
+            <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку указанных данных для ответа на заявку. Перед коммерческим запуском добавьте полноценную политику обработки персональных данных.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div><a class="brand" href="#home"><span class="brand-mark">С</span><span>СКАРБОНКА</span></a><p>Открой Беларусь через сувениры, маршруты и особенные места. Туристический проект, объединяющий физический набор и цифровой путеводитель.</p></div>
+        <div class="footer-links"><a href="#about">О проекте</a><a href="#inside">Наполнение</a><a href="#app">Приложение</a><a href="#partners">Партнёрам</a><a href="#order">Заказать</a></div>
+      </div>
+      <div class="copyright">© 2026 СКАРБОНКА · Концепт сайта. Информация о запуске, партнёрах, приложении и способах оплаты подлежит уточнению перед публикацией.</div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const menuBtn=document.getElementById('menuBtn');
+    const navlinks=document.getElementById('navlinks');
+    menuBtn.addEventListener('click',()=>navlinks.classList.toggle('open'));
+    navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navlinks.classList.remove('open')));
+    document.querySelectorAll('[data-product]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const value=btn.dataset.product;
+        const select=document.getElementById('productSelect');
+        if(value.includes('Беларусь')) select.selectedIndex=0;
+        else if(value.includes('Вкус')) select.selectedIndex=1;
+        else if(value.includes('История')) select.selectedIndex=2;
+      });
+    });
+    const form=document.getElementById('orderForm');
+    const toast=document.getElementById('toast');
+    form.addEventListener('submit',e=>{
+      e.preventDefault();
+      const data=Object.fromEntries(new FormData(form).entries());
+      const subject=encodeURIComponent('Заявка на СКАРБОНКУ');
+      const body=encodeURIComponent(
+        'Имя: '+data.name+'\nКонтакт: '+data.contact+'\nИнтерес: '+data.product+
+        '\nКоличество: '+data.quantity+'\nКомментарий: '+(data.comment||'—')
+      );
+      // Перед публикацией замените адрес ниже на рабочую почту проекта.
+      const projectEmail='YOUR_EMAIL@example.com';
+      if(projectEmail==='YOUR_EMAIL@example.com'){
+        toast.textContent='Форма работает в демонстрационном режиме. Для приёма заявок укажите рабочую почту проекта в коде или подключите сервис форм.';
+        toast.classList.add('show'); setTimeout(()=>toast.classList.remove('show'),5500);
+      }else{
+        window.location.href='mailto:'+projectEmail+'?subject='+subject+'&body='+body;
+      }
+    });
+  </script>
+</body>
+</html>
