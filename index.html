@@ -24,15 +24,84 @@ section{padding:85px 7%}.section-head{max-width:720px;margin:0 auto 42px;text-al
 footer{background:#0b2921;color:#d9e1d9;padding:35px 7%;display:flex;justify-content:space-between;align-items:center;gap:20px;font:12px Arial,sans-serif}.footbrand{font: bold 18px Georgia,serif;letter-spacing:2px;color:#fff}
 @media(max-width:800px){header{padding:15px 5%}nav{display:none}.hero{height:auto;min-height:650px;padding:120px 7% 90px;background-position:58% center}.story,.app-layout{grid-template-columns:1fr;gap:30px}.story h2{font-size:34px}.gallery{grid-template-columns:1fr}.place-grid{grid-template-columns:1fr 1fr}.steps-grid{grid-template-columns:1fr}.phones{min-height:390px;gap:4px}.phone{width:185px;height:385px}.phone.small{transform:translateY(20px) scale(.82)}section{padding:65px 6%}.cta h2{font-size:34px}footer{flex-direction:column;text-align:center}}
 @media(max-width:430px){.place-grid{grid-template-columns:1fr}.btn.outline{margin-left:0}.hero h1{font-size:50px}.features{gap:12px}.phone{width:165px;height:365px;padding:10px}.phones{gap:0}}
+
+/* Дополнительные разделы интернет-витрины */
+.faq-item{padding:18px 20px;margin:0 0 12px;background:#fff;border:1px solid #e8e0d2;border-radius:8px}
+.faq-item summary{cursor:pointer;font:bold 14px Arial,sans-serif;color:var(--green)}
+.faq-item p{font:13px/1.7 Arial,sans-serif;color:#66736c;margin:12px 0 0}
+header{flex-wrap:wrap;gap:12px;background:rgba(8,28,22,.72)}
+header nav{display:flex;flex-wrap:wrap;gap:12px 18px;justify-content:flex-end}
+header nav a{white-space:nowrap}
+#cart-count{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:20px;background:var(--gold);color:#142d24;font-weight:bold}
+.shop-section{padding:82px 7%;background:var(--paper)}
+.shop-section.alt{background:#eee8dc}
+.shop-head{max-width:760px;margin:0 auto 34px;text-align:center}
+.shop-head .kicker{color:#987c48;text-transform:uppercase;letter-spacing:2px;font:11px Arial,sans-serif}
+.shop-head h2{font-size:38px;font-weight:500;margin:10px 0 12px;color:var(--green)}
+.shop-head p{font:14px/1.7 Arial,sans-serif;color:var(--muted)}
+.product-grid,.info-grid,.review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:1120px;margin:auto}
+.product-card,.info-card,.review-card,.form-card{background:#fff;border:1px solid #e8e0d2;border-radius:12px;overflow:hidden;box-shadow:0 8px 26px rgba(27,48,38,.06)}
+.product-card{padding:24px;display:flex;flex-direction:column;min-height:290px}
+.product-card .product-tag{font:10px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#9b7a3d}
+.product-card h3,.info-card h3{font-size:22px;font-weight:500;color:var(--green);margin:12px 0}
+.product-card p,.info-card p,.review-card p{font:13px/1.7 Arial,sans-serif;color:#66736c}
+.product-price{font:bold 25px Arial,sans-serif;color:var(--green);margin:15px 0}
+.product-card .btn{margin-top:auto;align-self:flex-start;border:0;cursor:pointer}
+.btn.dark{background:var(--green);color:white}
+.btn.gold{background:var(--gold);color:#1b3027}
+.small-note{font:12px/1.6 Arial,sans-serif;color:#7a827d;margin-top:12px}
+.cart-layout,.checkout-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;max-width:1050px;margin:auto}
+.cart-panel,.summary-panel{padding:25px;background:#fff;border:1px solid #e8e0d2;border-radius:12px}
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #eee8dc;font:14px Arial,sans-serif}
+.cart-row strong{color:var(--green)}
+.cart-controls{display:flex;align-items:center;gap:9px}
+.cart-controls button{border:1px solid #d9d0c0;background:#f8f5ee;border-radius:6px;padding:5px 10px;cursor:pointer}
+.total-line{display:flex;justify-content:space-between;font:bold 20px Arial,sans-serif;color:var(--green);padding-top:18px}
+.empty-cart{font:14px/1.7 Arial,sans-serif;color:#78837d;padding:18px 0}
+.form-card{padding:26px;max-width:850px;margin:auto}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px;font:12px Arial,sans-serif;color:#53645b}
+.field input,.field select,.field textarea{width:100%;padding:13px 14px;border:1px solid #d9d6ce;border-radius:7px;background:#fffdf9;font:14px Arial,sans-serif;color:#24332d}
+.field textarea{min-height:100px;resize:vertical}
+.field.full{grid-column:1/-1}
+.form-card button{border:0;cursor:pointer}
+.notice{padding:13px 15px;border-left:3px solid var(--gold);background:#f7f2e8;font:12px/1.6 Arial,sans-serif;color:#657168;margin:16px 0}
+.info-card{padding:24px}
+.review-card{padding:24px}
+.review-stars{color:#b18c4b;letter-spacing:3px;font-size:17px}
+.review-name{font:bold 13px Arial,sans-serif;color:var(--green);margin-top:14px}
+.legal-copy{max-width:920px;margin:auto;font:13px/1.8 Arial,sans-serif;color:#58665e}
+.legal-copy h3{font:20px Georgia,serif;color:var(--green);margin:22px 0 8px}
+.section-actions{text-align:center;margin-top:28px}
+footer a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:800px){
+ header{position:absolute;padding:12px 5%;align-items:flex-start}
+ .brand{font-size:18px}
+ header nav{width:100%;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:5px 0 9px;gap:16px;font-size:12px}
+ header nav a{flex:0 0 auto}
+ .hero{padding-top:165px}
+ .product-grid,.info-grid,.review-grid{grid-template-columns:1fr}
+ .cart-layout,.checkout-layout{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .shop-section{padding:62px 6%}
+ .shop-head h2{font-size:32px}
+ footer{flex-direction:column;text-align:center}
+}
+
 </style>
 </head>
 <body>
 <header>
  <a class="brand" href="#"><span class="brand-mark"><span>✥</span></span><span>СКАРБОНКА</span></a>
- <nav><a href="#about">О проекте</a><a href="#souvenirs">Коробка</a><a href="#app">Приложение</a><a href="#places">Беларусь</a><a href="#how">Как это работает</a></nav>
+ <nav>
+<a href="#home">Главная</a><a href="#catalog">Каталог</a><a href="#cart">Корзина <span id="cart-count">0</span></a>
+<a href="#about">О проекте</a><a href="#places">Открой Беларусь</a><a href="#partners">Партнёры</a>
+<a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a>
+</nav>
 </header>
 <main>
-<section class="hero">
+<section class="hero" id="home">
  <div class="hero-content">
   <div class="eyebrow">Путешествие начинается с открытия</div>
   <h1>Открой<br>Беларусь</h1>
@@ -90,9 +159,180 @@ footer{background:#0b2921;color:#d9e1d9;padding:35px 7%;display:flex;justify-con
   <div class="step"><div class="num">03</div><h3>Открывайте Беларусь</h3><p>Пользуйтесь картой, маршрутами, аудиогидами и предложениями партнёров.</p></div>
  </div>
 </section>
+
+<section class="shop-section" id="catalog">
+  <div class="shop-head"><div class="kicker">Выберите свою СКАРБОНКУ</div><h2>Каталог коробок</h2>
+  <p>Подарочные наборы с белорусскими сувенирами, сладостями и доступом к цифровому путеводителю.</p></div>
+  <div class="product-grid">
+    <article class="product-card">
+      <div class="product-tag">Основная коллекция</div><h3>СКАРБОНКА — Беларусь</h3>
+      <p>Сувениры с национальными мотивами, сладости, магниты и QR-доступ к цифровому пространству проекта.</p>
+      <div class="product-price">120 BYN</div>
+      <button class="btn dark" type="button" onclick="addToCart('basic')">Добавить в корзину</button>
+      <div class="small-note">Планируемая розничная цена проекта. Состав отдельных элементов может меняться.</div>
+    </article>
+    <article class="product-card">
+      <div class="product-tag">Тематическая серия</div><h3>История Беларуси</h3>
+      <p>Идея коллекции, посвящённой замкам, историческим местам и культурному наследию страны.</p>
+      <div class="product-price">Цена уточняется</div>
+      <button class="btn dark" type="button" onclick="notifySoon()">Скоро в каталоге</button>
+      <div class="small-note">Тематический выпуск находится в разработке.</div>
+    </article>
+    <article class="product-card">
+      <div class="product-tag">Тематическая серия</div><h3>Вкусы Беларуси</h3>
+      <p>Идея коллекции с локальными сладостями и гастрономическими сувенирами белорусских производителей.</p>
+      <div class="product-price">Цена уточняется</div>
+      <button class="btn dark" type="button" onclick="notifySoon()">Скоро в каталоге</button>
+      <div class="small-note">Тематический выпуск находится в разработке.</div>
+    </article>
+  </div>
+</section>
+
+<section class="shop-section alt" id="cart">
+  <div class="shop-head"><div class="kicker">Ваш выбор</div><h2>Корзина</h2><p>Здесь отображаются выбранные товары и общая стоимость.</p></div>
+  <div class="cart-layout">
+    <div class="cart-panel"><h3 style="margin-top:0;color:var(--green)">Товары</h3><div id="cart-items"><div class="empty-cart">Корзина пока пуста. Добавьте коробку из каталога.</div></div></div>
+    <div class="summary-panel"><h3 style="margin-top:0;color:var(--green)">Итого</h3><div class="total-line"><span>Сумма</span><span id="cart-total">0 BYN</span></div><p class="small-note">Стоимость доставки будет согласована при подтверждении заказа.</p><a class="btn dark" href="#checkout">Перейти к оформлению</a></div>
+  </div>
+</section>
+
+<section class="shop-section" id="checkout">
+  <div class="shop-head"><div class="kicker">Оформление</div><h2>Оформление заказа</h2><p>Заполните контактные данные — мы сможем уточнить состав заказа и способ доставки после подключения обработки заявок.</p></div>
+  <div class="form-card">
+    <form id="order-form">
+      <div class="form-grid">
+        <label class="field">Имя и фамилия<input name="name" required placeholder="Как к вам обращаться"></label>
+        <label class="field">Телефон<input name="phone" type="tel" required placeholder="+375 ..."></label>
+        <label class="field">Электронная почта<input name="email" type="email" placeholder="name@example.com"></label>
+        <label class="field">Количество коробок<input name="quantity" type="number" min="1" value="1" required></label>
+        <label class="field full">Адрес или город доставки<input name="address" required placeholder="Город, адрес или пункт выдачи"></label>
+        <label class="field full">Комментарий<textarea name="comment" placeholder="Пожелания к заказу"></textarea></label>
+      </div>
+      <div class="notice">Демонстрационная форма: сайт пока не подключён к серверу заявок. После технической настройки данные будут передаваться владельцу проекта. Не вводите платёжные данные на этой версии сайта.</div>
+      <button class="btn dark" type="submit">Подготовить заявку</button>
+      <div id="order-result" class="small-note" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<section class="shop-section alt" id="payment">
+  <div class="shop-head"><div class="kicker">Удобный расчёт</div><h2>Оплата</h2><p>Способ оплаты согласуется при подтверждении заказа.</p></div>
+  <div class="info-grid">
+    <article class="info-card"><h3>Банковская карта</h3><p>Онлайн-оплата картой будет доступна после подключения платёжного сервиса и оформления необходимых документов.</p></article>
+    <article class="info-card"><h3>Оплата при получении</h3><p>Возможность оплаты при получении можно будет выбрать после согласования с продавцом и службой доставки.</p></article>
+    <article class="info-card"><h3>Подтверждение заказа</h3><p>До запуска приёма платежей заказ на сайте является предварительной заявкой, а не оплаченной покупкой.</p></article>
+  </div>
+</section>
+
+<section class="shop-section" id="partners">
+  <div class="shop-head"><div class="kicker">Вместе открываем Беларусь</div><h2>Партнёры</h2><p>«СКАРБОНКА» приглашает к сотрудничеству музеи, кафе, гостиницы, туристические объекты, экскурсионные организации и производителей сувениров.</p></div>
+  <div class="info-grid">
+    <article class="info-card"><h3>Туристические объекты и музеи</h3><p>Размещение информации о достопримечательностях, маршрутах и культурных событиях.</p></article>
+    <article class="info-card"><h3>Кафе, гостиницы и сервисы</h3><p>Партнёрские предложения и специальные условия для пользователей приложения.</p></article>
+    <article class="info-card"><h3>Белорусские производители</h3><p>Представление локальных товаров и сувениров в тематических коробках.</p></article>
+  </div>
+  <div class="section-actions"><a class="btn dark" href="#contacts">Обсудить сотрудничество</a></div>
+</section>
+
+<section class="shop-section alt" id="reviews">
+  <div class="shop-head"><div class="kicker">Мнение путешественников</div><h2>Отзывы</h2><p>Мы собираем первые впечатления о концепции и будем публиковать подтверждённые отзывы покупателей после запуска продаж.</p></div>
+  <div class="review-grid">
+    <article class="review-card"><div class="review-stars">★★★★★</div><p>«Интересная идея — привезти из поездки не только сувенир, но и возможность продолжить знакомство со страной через приложение».</p><div class="review-name">Отзыв о концепции проекта</div></article>
+    <article class="review-card"><div class="review-stars">★★★★★</div><p>«Особенно нравится объединение белорусских подарков, туристических маршрутов и информации о местных местах».</p><div class="review-name">Отзыв о концепции проекта</div></article>
+    <article class="review-card"><div class="review-stars">★★★★★</div><p>«Такой набор может стать приятным подарком и памятным знакомством с Беларусью».</p><div class="review-name">Отзыв о концепции проекта</div></article>
+  </div>
+  <div class="notice" style="max-width:1120px;margin:22px auto 0">Это демонстрационные формулировки о концепции, а не отзывы реальных покупателей. Перед публикацией отзывов клиентов этот блок необходимо заменить на подлинные отзывы с их согласия.</div>
+</section>
+
+
+<section class="shop-section" id="faq">
+  <div class="shop-head"><div class="kicker">Полезная информация</div><h2>Часто задаваемые вопросы</h2><p>Коротко отвечаем на основные вопросы о коробке и цифровом путеводителе.</p></div>
+  <div class="legal-copy">
+    <details class="faq-item"><summary>Что входит в коробку «СКАРБОНКА»?</summary><p>В базовую концепцию входят белорусские сувениры, сладости, магниты и другие памятные предметы. Точный состав будет указан в карточке товара перед запуском продаж.</p></details>
+    <details class="faq-item"><summary>Как работает QR-код?</summary><p>QR-код на коробке ведёт в цифровое пространство проекта и предназначен для активации доступа к мобильному путеводителю «СКАРБОНКА».</p></details>
+    <details class="faq-item"><summary>Что будет доступно в приложении?</summary><p>Планируются интерактивная карта, достопримечательности, маршруты, экскурсии, аудиогиды, информация о партнёрах и полезные туристические предложения.</p></details>
+    <details class="faq-item"><summary>Можно ли купить коробку до приезда в Беларусь?</summary><p>Такая возможность предусмотрена концепцией проекта. География доставки и доступные способы заказа будут опубликованы после запуска продаж.</p></details>
+    <details class="faq-item"><summary>Как оплатить заказ?</summary><p>На этапе подготовки сайта форма заказа является демонстрационной. Онлайн-оплата станет доступна после подключения платёжного сервиса. До этого способ расчёта согласуется отдельно.</p></details>
+    <details class="faq-item"><summary>Как узнать условия доставки и возврата?</summary><p>Условия доставки, сроки, стоимость и порядок возврата будут опубликованы до начала реальных продаж в соответствующем разделе сайта.</p></details>
+  </div>
+</section>
+
+<section class="shop-section" id="contacts">
+  <div class="shop-head"><div class="kicker">Мы на связи</div><h2>Контакты</h2><p>Оставьте вопрос о коробке, приложении или партнёрстве.</p></div>
+  <div class="form-card">
+    <form id="contact-form">
+      <div class="form-grid">
+        <label class="field">Ваше имя<input name="name" required placeholder="Имя"></label>
+        <label class="field">Телефон или e-mail<input name="contact" required placeholder="Как с вами связаться"></label>
+        <label class="field full">Тема обращения<select name="topic"><option>Вопрос о коробке</option><option>Партнёрство</option><option>Туристическое приложение</option><option>Другое</option></select></label>
+        <label class="field full">Сообщение<textarea name="message" required placeholder="Напишите ваш вопрос"></textarea></label>
+      </div>
+      <button class="btn dark" type="submit">Подготовить сообщение</button>
+      <div id="contact-result" class="small-note" role="status"></div>
+      <div class="notice">Форма пока работает как демонстрация интерфейса и не отправляет сообщения на электронную почту.</div>
+    </form>
+  </div>
+</section>
+
+<section class="shop-section alt" id="delivery">
+  <div class="shop-head"><div class="kicker">Получение заказа</div><h2>Доставка и возврат</h2></div>
+  <div class="legal-copy">
+    <h3>Доставка</h3><p>Доступные способы, стоимость и сроки доставки будут указаны при запуске продаж и зависят от региона, выбранной службы доставки и наличия коробок. До подтверждения заказа условия согласуются с покупателем отдельно.</p>
+    <h3>Возврат и обмен</h3><p>Порядок возврата и обмена будет осуществляться в соответствии с законодательством Республики Беларусь о защите прав потребителей. Условия для товаров надлежащего и ненадлежащего качества, сроки и адрес для обращений должны быть опубликованы продавцом до начала продаж.</p>
+    <div class="notice">Перед запуском магазина этот раздел необходимо дополнить точными реквизитами продавца, адресом для возврата, сроками и процедурой обращения. Этот текст не заменяет юридически проверенные правила продажи.</div>
+  </div>
+</section>
+
+<section class="shop-section" id="privacy">
+  <div class="shop-head"><div class="kicker">Ваши данные</div><h2>Политика конфиденциальности</h2></div>
+  <div class="legal-copy">
+    <p>При заполнении форм на сайте могут запрашиваться имя, номер телефона, адрес электронной почты, адрес доставки и содержание обращения. Эти сведения относятся к персональным данным, если позволяют прямо или косвенно определить человека.</p>
+    <h3>Для чего могут использоваться данные</h3><p>Для обработки предварительной заявки, связи с пользователем, уточнения состава заказа, доставки и ответа на обращение.</p>
+    <h3>Обработка и защита</h3><p>До запуска реального сбора данных владелец сайта должен определить оператора персональных данных, правовые основания и сроки обработки, порядок хранения и удаления данных, меры защиты, а также способы реализации прав субъектов персональных данных в соответствии с законодательством Республики Беларусь.</p>
+    <h3>Контакты оператора</h3><p>На этой демонстрационной версии реквизиты оператора и контакт для обращений не указаны. Их необходимо добавить после определения юридического лица или индивидуального предпринимателя, который будет продавцом и оператором персональных данных.</p>
+    <div class="notice">Формы на текущей версии сайта не передают данные на сервер. Не вводите в них сведения, которые не хотите показывать в демонстрационной версии. Перед реальным запуском политику нужно согласовать с фактическим процессом обработки данных.</div>
+  </div>
+</section>
+
 <section class="cta">
  <h2>Открой Беларусь по-новому</h2><p>«СКАРБОНКА» объединяет сувенир, впечатления и цифровой путеводитель. Возьмите частичку Беларуси с собой — и продолжайте путешествие.</p><a class="btn" href="#souvenirs">Посмотреть коробку</a>
 </section>
 </main>
-<footer><div class="footbrand">✥ СКАРБОНКА</div><div>Открой Беларусь · Туристический проект</div><div>Концепция сайта · 2026</div></footer>
+<footer><div class="footbrand">✥ СКАРБОНКА</div><div>Открой Беларусь · Туристический проект</div>
+<div><a href="#delivery">Доставка и возврат</a> · <a href="#privacy">Политика конфиденциальности</a> · <a href="#payment">Оплата</a></div><div>Концепция сайта · 2026</div></footer>
+
+<script>
+const cart = {basic: 0};
+const price = {basic: 120};
+const productNames = {basic: 'СКАРБОНКА — Беларусь'};
+function money(n){return n.toLocaleString('ru-RU') + ' BYN';}
+function addToCart(id){cart[id]=(cart[id]||0)+1;renderCart();document.getElementById('cart').scrollIntoView({behavior:'smooth'});}
+function changeQty(id,delta){cart[id]=Math.max(0,(cart[id]||0)+delta);renderCart();}
+function renderCart(){
+  const box=document.getElementById('cart-items');
+  const count=Object.values(cart).reduce((a,b)=>a+b,0);
+  document.getElementById('cart-count').textContent=count;
+  let total=0, rows='';
+  Object.keys(cart).forEach(id=>{
+    if(cart[id]>0){const sum=cart[id]*price[id];total+=sum;
+      rows+=`<div class="cart-row"><div><strong>${productNames[id]}</strong><br><span>${money(price[id])} за шт.</span></div><div class="cart-controls"><button type="button" aria-label="Уменьшить" onclick="changeQty('${id}',-1)">−</button><span>${cart[id]}</span><button type="button" aria-label="Увеличить" onclick="changeQty('${id}',1)">+</button></div><strong>${money(sum)}</strong></div>`;
+    }
+  });
+  box.innerHTML=rows||'<div class="empty-cart">Корзина пока пуста. Добавьте коробку из каталога.</div>';
+  document.getElementById('cart-total').textContent=money(total);
+}
+function notifySoon(){alert('Эта тематическая коллекция находится в разработке.');}
+document.getElementById('order-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  const data=new FormData(this);
+  const items=Object.keys(cart).filter(k=>cart[k]>0).map(k=>productNames[k]+' — '+cart[k]+' шт.').join('; ');
+  document.getElementById('order-result').textContent='Форма заполнена. Это демонстрация: заявка не отправлена. Для реального оформления нужно подключить сервер обработки заказов. Выбранные товары: '+(items||'не добавлены в корзину')+'.';
+});
+document.getElementById('contact-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  document.getElementById('contact-result').textContent='Сообщение подготовлено в демонстрационной форме, но пока не отправлено. Для приёма обращений нужно подключить почту или сервер.';
+});
+renderCart();
+</script>
+
 </body></html>
