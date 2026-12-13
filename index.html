@@ -269,8 +269,8 @@ html{scroll-snap-type:y proximity;scroll-padding-bottom:90px}main>section{scroll
         <label class="field full">Адрес или город доставки<input name="address" required placeholder="Город, адрес или пункт выдачи"></label>
         <label class="field full">Комментарий<textarea name="comment" placeholder="Пожелания к заказу"></textarea></label>
       </div>
-      <div class="notice">Демонстрационная форма: сайт пока не подключён к серверу заявок. После технической настройки данные будут передаваться владельцу проекта. Не вводите платёжные данные на этой версии сайта.</div>
-      <button class="btn dark" type="submit">Подготовить заявку</button>
+      <div class="notice">После отправки предварительная заявка поступит на электронную почту проекта. Оплата на сайте пока не принимается.</div>
+      <button class="btn dark" type="submit">Отправить заявку</button>
       <div id="order-result" class="small-note" role="status"></div>
     </form>
   </div>
@@ -330,7 +330,7 @@ html{scroll-snap-type:y proximity;scroll-padding-bottom:90px}main>section{scroll
       </div>
       <button class="btn dark" type="submit">Подготовить сообщение</button>
       <div id="contact-result" class="small-note" role="status"></div>
-      <div class="notice">Форма пока работает как демонстрация интерфейса и не отправляет сообщения на электронную почту.</div>
+      <div class="notice">Сообщение будет отправлено на электронную почту проекта через защищённую форму Formspree.</div>
     </form>
   </div>
 </section>
@@ -435,7 +435,7 @@ html{scroll-snap-type:y proximity;scroll-padding-bottom:90px}main>section{scroll
 <section class="extra-section alt" id="corporate">
  <div class="extra-head"><div class="kicker">Для компаний и организаций</div><h2>Корпоративные заказы</h2><p>«СКАРБОНКА» может стать подарком для сотрудников, клиентов, деловых партнёров и участников мероприятий.</p></div>
  <div class="corp-panel"><div><h3>Подарите партнёрам частичку Беларуси</h3><p>Для корпоративных заказов можно будет согласовать количество коробок, состав, персональную открытку и варианты оформления.</p><ul><li>Заказы от нескольких коробок;</li><li>Подарки для деловых мероприятий;</li><li>Персональные поздравления;</li><li>Предварительное согласование сроков и стоимости.</li></ul></div>
-  <form class="corp-form" id="corporate-form"><input name="company" required placeholder="Название организации"><input name="person" required placeholder="Контактное лицо"><input name="contact" required placeholder="Телефон или e-mail"><select name="quantity"><option value="">Предполагаемое количество</option><option>5–20 коробок</option><option>21–50 коробок</option><option>51–100 коробок</option><option>Более 100 коробок</option></select><textarea name="comment" rows="3" placeholder="Пожелания к заказу"></textarea><button class="extra-btn gold" type="submit">Подготовить запрос</button><div id="corporate-status" class="corp-status" role="status"></div><small style="font:11px/1.5 Arial,sans-serif;color:#7a817b">Демонстрационная форма: данные не отправляются. Для приёма заявок нужно подключить почту или сервер.</small></form>
+  <form class="corp-form" id="corporate-form"><input name="company" required placeholder="Название организации"><input name="person" required placeholder="Контактное лицо"><input name="contact" required placeholder="Телефон или e-mail"><select name="quantity"><option value="">Предполагаемое количество</option><option>5–20 коробок</option><option>21–50 коробок</option><option>51–100 коробок</option><option>Более 100 коробок</option></select><textarea name="comment" rows="3" placeholder="Пожелания к заказу"></textarea><button class="extra-btn gold" type="submit">Подготовить запрос</button><div id="corporate-status" class="corp-status" role="status"></div><small style="font:11px/1.5 Arial,sans-serif;color:#7a817b">Запрос будет отправлен на электронную почту проекта.</small></form>
  </div>
 </section>
 
@@ -467,15 +467,38 @@ function renderCart(){
   document.getElementById('cart-total').textContent=money(total);
 }
 function notifySoon(){alert('Эта тематическая коллекция находится в разработке.');}
+const FORMSPREE_ENDPOINT='https://formspree.io/f/mvkraggz';
+async function sendProjectForm(form, statusElement, subject, extraText=''){
+  const button=form.querySelector('button[type="submit"]');
+  const oldText=button ? button.textContent : '';
+  if(button){button.disabled=true;button.textContent='Отправляем…';}
+  statusElement.textContent='';
+  const formData=new FormData(form);
+  formData.append('_subject',subject);
+  if(extraText) formData.append('Дополнительная информация',extraText);
+  try{
+    const response=await fetch(FORMSPREE_ENDPOINT,{method:'POST',body:formData,headers:{'Accept':'application/json'}});
+    if(response.ok){
+      statusElement.textContent='Спасибо! Заявка отправлена. Мы свяжемся с вами.';
+      form.reset();
+    }else{
+      const result=await response.json().catch(()=>({}));
+      statusElement.textContent=(result.errors||[]).map(x=>x.message).join(' ')||'Не удалось отправить заявку. Проверьте подтверждение почты в Formspree и попробуйте ещё раз.';
+    }
+  }catch(error){
+    statusElement.textContent='Не удалось отправить сообщение. Проверьте подключение к интернету и попробуйте ещё раз.';
+  }finally{
+    if(button){button.disabled=false;button.textContent=oldText;}
+  }
+}
 document.getElementById('order-form').addEventListener('submit',function(e){
   e.preventDefault();
-  const data=new FormData(this);
   const items=Object.keys(cart).filter(k=>cart[k]>0).map(k=>productNames[k]+' — '+cart[k]+' шт.').join('; ');
-  document.getElementById('order-result').textContent='Форма заполнена. Это демонстрация: заявка не отправлена. Для реального оформления нужно подключить сервер обработки заказов. Выбранные товары: '+(items||'не добавлены в корзину')+'.';
+  sendProjectForm(this,document.getElementById('order-result'),'Новая заявка на заказ — СКАРБОНКА','Товары в корзине: '+(items||'не указаны')+'; сумма на сайте: '+document.getElementById('cart-total').textContent);
 });
 document.getElementById('contact-form').addEventListener('submit',function(e){
   e.preventDefault();
-  document.getElementById('contact-result').textContent='Сообщение подготовлено в демонстрационной форме, но пока не отправлено. Для приёма обращений нужно подключить почту или сервер.';
+  sendProjectForm(this,document.getElementById('contact-result'),'Новое обращение с сайта — СКАРБОНКА');
 });
 renderCart();
 
@@ -489,7 +512,7 @@ function recommendGift(){
 }
 document.getElementById('corporate-form').addEventListener('submit',function(e){
  e.preventDefault();
- document.getElementById('corporate-status').textContent='Запрос заполнен в демонстрационной версии. Он не отправлен команде проекта — для реального приёма заявок нужно подключить почту или сервер.';
+ sendProjectForm(this,document.getElementById('corporate-status'),'Корпоративный заказ — СКАРБОНКА');
 });
 
 </script>
